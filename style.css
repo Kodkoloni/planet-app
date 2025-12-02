@@ -1,0 +1,205 @@
+/* 
+   GENEL STILLER
+*/
+body {
+    background-image: url("img/galaxy.gif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* 
+   FORM ELEMENTLERİ
+*/
+.form-input {
+    height: 45px;
+    width: 200px;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    padding: 0 15px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Input ve Select'e odaklanıldığında */
+.form-input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Hover efekti */
+.form-input:hover {
+    border-color: #0d6efd;
+}
+
+/* 
+   SONUÇ CONTAINER
+ */
+.result-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: fit-content;
+    min-height: 200px;
+    border: 3px solid white;
+    border-radius: 15px;
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* 
+   GÖRSEL CONTAINER
+ */
+.img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 300px;
+    min-height: 300px;
+}
+
+.planet-img {
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+    animation: fadeIn 0.5s ease-in;
+    transition: transform 0.3s ease;
+}
+
+.planet-img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* 
+   İÇERİK CONTAINER
+*/
+.content-container {
+    flex: 1;
+    min-width: 250px;
+    padding: 20px;
+}
+
+#sonuc {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.6;
+}
+
+/* 
+   BUTON STİLLERİ
+ */
+#btnHesapla {
+    min-width: 120px;
+    height: 45px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#btnHesapla:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+}
+
+#btnHesapla:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#btnHesapla:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* 
+   HATA MESAJI
+*/
+#errorMessage {
+    animation: slideDown 0.3s ease-out;
+    max-width: 500px;
+    margin: 15px auto 0;
+}
+
+/* 
+   ANİMASYONLAR
+*/
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   RESPONSİVE TASARIM
+*/
+
+/* Tablet için */
+@media (max-width: 768px) {
+    .form-input {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .result-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .planet-img {
+        max-width: 150px;
+        max-height: 150px;
+    }
+    
+    #sonuc {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* Mobil için */
+@media (max-width: 576px) {
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5rem !important;
+    }
+    
+    .form-input {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    #planetForm {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+    
+    .result-container {
+        flex-direction: column;
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    .img-container {
+        margin: 0 !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .planet-img {
+        max-width: 120px;
+        max-height: 120px;
+    }
+    
+    #sonuc {
+        font-size: 1rem !important;
+    }
+}

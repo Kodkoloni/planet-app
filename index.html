@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Farklı gezegenlerdeki ağırlığınızı hesaplayın">
+    <title>Gezegen Ağırlık Hesaplayıcı</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container mt-5 text-center">
+        <h1 class="text-danger text-center mb-4">Gezegen Ağırlık Hesaplayıcı</h1>
+        
+        <!-- Form elementi - preventDefault ile sayfa yenilemesini engelleyeceğiz -->
+        <form id="planetForm" class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+            
+            <!-- Kilo input alanı -->
+            <input 
+                class="form-input" 
+                type="number" 
+                id="kiloInput" 
+                placeholder="Kilogramınızı giriniz..." 
+                step="0.1"
+                aria-label="Kilogram girişi">
+
+            <!-- Gezegen seçimi -->
+            <select class="form-input" id="gezegenSelect" aria-label="Gezegen seçimi">
+                <option value="" selected disabled>Gezegen Seçin</option>
+                <option value="Dünya">Dünya</option>
+                <option value="Jüpiter">Jüpiter</option>
+                <option value="Mars">Mars</option>
+                <option value="Merkür">Merkür</option>
+                <option value="Ay">Ay</option>
+                <option value="Neptün">Neptün</option>
+                <option value="Plüton">Plüton</option>
+                <option value="Satürn">Satürn</option>
+                <option value="Uranüs">Uranüs</option>
+                <option value="Venüs">Venüs</option>
+            </select>
+
+            <!-- Hesapla butonu -->
+            <button type="submit" id="btnHesapla" class="btn btn-primary form-input">
+                <span id="btnText">Hesapla</span>
+                <span id="btnLoader" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            </button>
+        </form>
+
+        <!-- Hata mesajları için alan -->
+        <div id="errorMessage" class="alert alert-danger mt-3 d-none" role="alert"></div>
+    </div>
+
+    <!-- Sonuç container -->
+    <div class="container result-container m-auto mt-4">
+        <div class="img-container me-4">
+            <img id="planetImage" src="https://duvarkagidimarketi.com/wp-content/uploads/2023/09/SH1744.jpg" alt="Gezegen seçiniz" class="planet-img">
+        </div>
+
+        <div class="content-container text-center">
+            <p id="sonuc" class="text-white m-0 fs-3" role="status" aria-live="polite">
+                Kilogram girip bir gezegen seçerek başlayabilirsiniz.
+            </p>
+        </div>
+    </div>
+
+    
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>
